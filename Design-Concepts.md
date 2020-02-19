@@ -1,4 +1,4 @@
-#Why Facebook json is not friendly to analyze?
+# Why Facebook json is not friendly to analyze?
 
 Here is an example of Facebook json: [example_facebook_json](https://github.com/numbersprotocol/fb-json2table/blob/master/example/example_facebook_json.json)                                                                                                                               
 We can find that if we want to analyze the relationship between reaction type ("LIKE" or "WOW") and time by using python,
