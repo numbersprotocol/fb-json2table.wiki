@@ -14,4 +14,4 @@
 
 [[Explaining Terms]]
 
-[back to home](https://github.com/DT42/BerryNet/wiki)
+[back to home](https://github.com/numbersprotocol/fb-json2table/wiki)
