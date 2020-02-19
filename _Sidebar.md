@@ -12,7 +12,7 @@
 
 [[Flattened Json]]
 
-[[Cameras]]
+[[Explaining Terms]]
 
 [[Data Collector]]
 
