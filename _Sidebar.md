@@ -1,4 +1,4 @@
-# Tutorials
+## Tutorials
 
 [[Installation]]
 
@@ -6,7 +6,7 @@
 
 [[Hello World]]
 
-# Introduction
+## Introduction
 
 [[Dashboard]]
 
