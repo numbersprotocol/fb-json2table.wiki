@@ -1,6 +1,4 @@
-## How to use the library
-                                                                                                                                              
-1. load json                                                                    
+1. Load json                                                                    
                                                                                 
     you can load json by your own method, or use the function we write for Facebook json to handling mojibake.
                                                                                 
@@ -10,7 +8,7 @@
     json_content = parse_fb_json($PATH_OF_JSON)                                 
     ```                                                                         
                                                                                 
-2. feed it into "TempDFs", and take a look of "TempDFs.df_list" and "TempDFs.table_name_list",
+2. Feed it into "TempDFs", and take a look of "TempDFs.df_list" and "TempDFs.table_name_list",
                                                                                 
     ```                                                                         
     from tabulate import tabulate                                               
@@ -28,11 +26,9 @@
                                                                                 
     #### explanation:                                                           
                                                                                 
-    Every df has its own name, the first df is default named with "temp", for the follownig dfs will concat "__DICT_KEY "
-    as suffix.                                                                  
+    Every df has its own name, the default name of the root DataFrame is "temp", and the names of the sub-df are called "${NAME_OF_ROOT_DF}__DICT_KEY".                                                                
                                                                                 
-    Every df has id of its own "depth(peeling)", and all ids of connected upper layer. The id of first depth is always named "id_0", and the
-    following id is named with "id_DICT_KEY_DEPTH", example: "id_attachment_1". 
+    After the json is flattened, each layer will have its own id. The total numbers of layer ids should equal to the "depth(peeling)" of the original json. The id of first depth is always called "id_0", and the following id is called "id_${DICT_KEY_DEPTH}" such as "id_attachment_1". 
                                                                                 
     With the ids, we can do the "join" operation. For example, if we want to put "uri" of "media" and "timestamp" of posts in same table,
     the code will like:                                                         
