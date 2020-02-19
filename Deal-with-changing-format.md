@@ -1,4 +1,4 @@
-### Why is it a little bit complicated
+### Why it has to be a bit complicated?
 
 Since Facebook may change the json structure in the downloaded archive, we developed a series of methods to deal with the problem. The following is a simple instruction to get a table with columns you want.                                                                                      
 The core idea is, "Put everything into one table first, then get the columns you want from the table." In order to get the data you need from changing Facebook data format, the following three steps are required:
