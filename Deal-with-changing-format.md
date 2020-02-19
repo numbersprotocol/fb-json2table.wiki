@@ -5,7 +5,7 @@ The core idea is, "Put everything into one table first, then get the columns you
 
 1. Create tmp tables (`df_list`) from json files 
 2. Merge sub-DataFrames under the same `top_df` to generate `wanted_df`
-3. Select only the columns we need ("wanted_columns") to generate the final DataFrame 
+3. Select only the columns we need (`wanted_columns`) to generate the final DataFrame 
                                         
 Assuming that you want to get the "creation_timestamp", "description", "title", "uri", and "upload_ip" of photos of posts from your Facebook data and put them in one flat table, here you go:
                                                                                 
