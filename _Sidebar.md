@@ -2,9 +2,7 @@
 
 [[Installation]]
 
-[[Configuration]]
-
-[[Hello World]]
+[[Hello World and More]]
 
 ## Introduction
 
