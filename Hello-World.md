@@ -1,3 +1,35 @@
+   1.                                                                           
+                                                                                
+   ```                                                                          
+   from fbjson2table.func_lib import parse_fb_json                              
+   from fbjson2table.table_class import TempDFs                                 
+                                                                                
+                                                                                
+   json_content = parse_fb_json($PATH_OF_JSON)                                  
+   temp_dfs = TempDFs(json_content)                                             
+   one_to_one_df, _ = temp_dfs.temp_to_wanted_df(                               
+                 wanted_columns=[]                                              
+                 )                                                              
+   ```                                                                          
+                                                                                
+   Take a look of one_to_one_df, and determine which columns we want.           
+                                                                                
+   ```                                                                          
+   print(one_to_one_df.columns)                                                 
+   ```                                                                          
+                                                                                
+   2.                                                                           
+                                                                                
+   ```                                                                          
+   wanted_columns = LIST_OF_WANTED_COLUMNS                                      
+                                                                                
+   df, top_id = temp_dfs.temp_to_wanted_df(                                     
+            wanted_columns=wanted_columns                                       
+        )                                                                       
+   ```                                                                          
+                                                                                
+
+
 1. Load json                                                                    
                                                                                 
     you can load json by your own method, or use the function we write for Facebook json to handling mojibake.
@@ -40,10 +72,9 @@
     wanted_df = top_df.join(append_df) # What we want                           
     ```                                                                         
                                                                                 
-    If you are lazy to find where is the data you want, and you confirm that the data is one-to-one relationship with "top_df",
-    you can use "merge_one_to_one_sub_df."                                      
+    If you are too lazy to find where is the data you want, and you are sure that the data is one-to-one relationship with "top_df", you can use "merge_one_to_one_sub_df."                                      
                                                                                 
-    example:                                                                    
+    For example:                                                                    
                                                                                 
     ```                                                                         
     one_to_one_df = temp_dfs.merge_one_to_one_sub_df(                           
