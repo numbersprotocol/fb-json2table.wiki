@@ -1,35 +1,3 @@
-   1.                                                                           
-                                                                                
-   ```                                                                          
-   from fbjson2table.func_lib import parse_fb_json                              
-   from fbjson2table.table_class import TempDFs                                 
-                                                                                
-                                                                                
-   json_content = parse_fb_json($PATH_OF_JSON)                                  
-   temp_dfs = TempDFs(json_content)                                             
-   one_to_one_df, _ = temp_dfs.temp_to_wanted_df(                               
-                 wanted_columns=[]                                              
-                 )                                                              
-   ```                                                                          
-                                                                                
-   Take a look of one_to_one_df, and determine which columns we want.           
-                                                                                
-   ```                                                                          
-   print(one_to_one_df.columns)                                                 
-   ```                                                                          
-                                                                                
-   2.                                                                           
-                                                                                
-   ```                                                                          
-   wanted_columns = LIST_OF_WANTED_COLUMNS                                      
-                                                                                
-   df, top_id = temp_dfs.temp_to_wanted_df(                                     
-            wanted_columns=wanted_columns                                       
-        )                                                                       
-   ```                                                                          
-                                                                                
-
-
 1. Load json                                                                    
                                                                                 
     you can load json by your own method, or use the function we write for Facebook json to handling mojibake.
