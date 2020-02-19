@@ -92,32 +92,5 @@
    ```                                                                          
                                                                                 
    The "df" is what we can use to analyze; simple, easy, and with only columns we need.                                                   
-
-#### More explanation
-
-Since Facebook may change the json structure in the downloaded archive, we developed a series of methods to deal with the problem. The following is a simple instruction to get a table with columns you want.                                                                                      
-The core idea is, "Let's put everything into one table first, then get the columns you want from the table."
+                                             
                                                                                 
-Take a closer look of: [link](https://github.com/numbersprotocol/fb-json2table/blob/3f5f4b8741727c8dd2aa3f4f95030e3f23d53554/fbjson2table/table_class.py#L529)
-                                                                                
-   The first thing we do is `get_routed_dfs`.                                   
-                                                                                
-   => Since "df" in "df_list" may diverge, we have to get the DataFrames which have the same "route" to "top_df".
-                                                                                
-   Second, do `get_start_peeling`.                                           
-                                                                                
-   => Find the index of top_df in df_list. This will be used for the next step.             
-                                                                                
-   Then, do `merge_one_to_one_sub_df`.                                       
-                                                                                
-   => Merge all one-to-one sub_dfs.                                             
-                                                                                
-   Finally, do `get_wanted_columns`.                                         
-                                                                                
-   => Extract the columns we need and return `NaN` if the columns are missing.
-                                                                                
-   In `temp_to_wanted_df`, there are four parameters you need to specify, `temp_to_wanted_df`, `wanted_columns`,`route_by_table_name`, `start_by`, and `regex`.                                  
-                                                                                
-   The `wanted_columns` is a list of column names we want. Use the empty list `[]` to return all columns.
-                                                                                
-   The `route_by_table_name` is the last table with the suffix of `top_df`.           
