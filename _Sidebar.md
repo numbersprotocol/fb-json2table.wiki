@@ -10,7 +10,7 @@
 
 ## Introduction
 
-[[Dashboard]]
+[[Flattened Json]]
 
 [[Cameras]]
 
