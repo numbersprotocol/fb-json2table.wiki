@@ -6,9 +6,9 @@
 
 [[Hello World]]
 
-[[Design Concepts]]
-
 ## Introduction
+
+[[Design Concepts]]
 
 [[Flattened Json]]
 
