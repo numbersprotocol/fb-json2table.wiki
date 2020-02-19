@@ -6,6 +6,8 @@
 
 [[Hello World]]
 
+[[Design Concepts]
+
 ## Introduction
 
 [[Dashboard]]
