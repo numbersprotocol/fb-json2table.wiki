@@ -1,12 +1,53 @@
-### Why this has to be a little bit complicated
+### Why is it a little bit complicated
 
 Since Facebook may change the json structure in the downloaded archive, we developed a series of methods to deal with the problem. The following is a simple instruction to get a table with columns you want.                                                                                      
-The core idea is, "Let's put everything into one table first, then get the columns you want from the table." In order to get the data you need from changing Facebook data format, the following three steps are required:
+The core idea is, "Put everything into one table first, then get the columns you want from the table." In order to get the data you need from changing Facebook data format, the following three steps are required:
 
 1. Create tmp tables (`df_list`) from json files 
 2. Merge sub-DataFrames under the same `top_df` to generate `wanted_df`
 3. Select only the columns we need ("wanted_columns") to generate the final DataFrame 
                                         
+Assuming that you want to get the "creation_timestamp", "description", "title", "uri", and "upload_ip" of photos of posts from your Facebook data and put them in one flat table, here you go:
+                                                                                
+   ```                                                                          
+   from fbjson2table.func_lib import parse_fb_json                              
+   from fbjson2table.table_class import TempDFs                                 
+                                                                                
+                                                                                
+   json_content = parse_fb_json($PATH_OF_JSON)                                  
+   temp_dfs = TempDFs(json_content)                                             
+   one_to_one_df, _ = temp_dfs.temp_to_wanted_df(                               
+                      route_by_table_name='media',                              
+                      strat_by='uri'                                            
+                      )                                                         
+   print(one_to_one_df.columns)                                                 
+   ```                                                                          
+                                                                                
+   The output will be:                                                                          
+                                                                                
+   ```                                                                          
+   Index(['creation_timestamp', 'description', 'id_0', 'id_attachments_1',      
+       'id_data_2', 'id_media_3', 'title', 'uri', 'media_metadata_id_0',        
+       'media_metadata_id_attachments_1', 'media_metadata_id_data_2',           
+       'media_metadata_id_media_metadata_4', 'photo_metadata_id_0',             
+       'photo_metadata_id_attachments_1', 'photo_metadata_id_data_2',           
+       'photo_metadata_id_media_metadata_4',                                    
+       'photo_metadata_id_photo_metadata_5', 'photo_metadata_upload_ip'],       
+      dtype='object')                                                           
+   ```                                                                          
+                                                                                
+   Here, the `wanted_columns` list should look like:                                                                        
+                                                                                
+   ```                                                                          
+   wanted_columns = ['creation_timestamp', 'description', 'title', 'uri',       
+                     'photo_metadata_upload_ip']                                
+   photo_df, _ = temp_dfs.temp_to_wanted_df(                                    
+   ```                                                                          
+                                                                                
+   Finally, `photo_df` is all you need. 
+
+### Step-by-step explanation
+
 Let's take a look of: [link](https://github.com/numbersprotocol/fb-json2table/blob/3f5f4b8741727c8dd2aa3f4f95030e3f23d53554/fbjson2table/table_class.py#L529)
                                                                                 
    The first thing we need to do is `get_routed_dfs`.                                   
@@ -25,7 +66,7 @@ Let's take a look of: [link](https://github.com/numbersprotocol/fb-json2table/bl
                                                                                 
    => Extract the columns we need and return `NaN` if the columns are missing.
 
-### Run temp_to_wanted_df
+### Closer look of temp_to_wanted_df
                                                                                 
    In order to run `temp_to_wanted_df` function, you need to specify four parameters: 
 
@@ -50,49 +91,10 @@ Let's take a look of: [link](https://github.com/numbersprotocol/fb-json2table/bl
                                                                                 
    ![Image of route media](https://github.com/numbersprotocol/fb-json2table/blob/master/images/route_of_temp__attachments__data__media.png)
                                                                                 
-   The `start_by` is the unique column name of top_df in the routed_df_list.        
+   The `start_by` is the unique and preserved column name of top_df in the routed_df_list.        
                                                                                 
    When we do `join` operation, we have to choose one df in df_list as our top_df. Take the [example_df_list](https://github.com/numbersprotocol/fb-json2table/blob/master/example/example_df_list.txt), if we want to set "temp__attachments__data__media" as top_df, we have to find the unique column name of it such as "uri". 
 
-  `Please note`, it is not allowed to use `title` as a column name since it is preserved in the temp tables.
+   Please note, it is NOT allowed to use `title` as a column name since it is preserved for the tmp tables.
                                                                                 
-   The `regex` is whether to use "regex" when find `start_by`.                  
-                                                                                
-   Thus, if we want get the "creation_timestamp", "description", "title", "uri", and "upload_ip" of photos of posts in one table, the whole process will be like:
-                                                                                
-   ```                                                                          
-   from fbjson2table.func_lib import parse_fb_json                              
-   from fbjson2table.table_class import TempDFs                                 
-                                                                                
-                                                                                
-   json_content = parse_fb_json($PATH_OF_JSON)                                  
-   temp_dfs = TempDFs(json_content)                                             
-   one_to_one_df, _ = temp_dfs.temp_to_wanted_df(                               
-                      route_by_table_name='media',                              
-                      strat_by='uri'                                            
-                      )                                                         
-   print(one_to_one_df.columns)                                                 
-   ```                                                                          
-                                                                                
-   get                                                                          
-                                                                                
-   ```                                                                          
-   Index(['creation_timestamp', 'description', 'id_0', 'id_attachments_1',      
-       'id_data_2', 'id_media_3', 'title', 'uri', 'media_metadata_id_0',        
-       'media_metadata_id_attachments_1', 'media_metadata_id_data_2',           
-       'media_metadata_id_media_metadata_4', 'photo_metadata_id_0',             
-       'photo_metadata_id_attachments_1', 'photo_metadata_id_data_2',           
-       'photo_metadata_id_media_metadata_4',                                    
-       'photo_metadata_id_photo_metadata_5', 'photo_metadata_upload_ip'],       
-      dtype='object')                                                           
-   ```                                                                          
-                                                                                
-   Then,                                                                        
-                                                                                
-   ```                                                                          
-   wanted_columns = ['creation_timestamp', 'description', 'title', 'uri',       
-                     'photo_metadata_upload_ip']                                
-   photo_df, _ = temp_dfs.temp_to_wanted_df(                                    
-   ```                                                                          
-                                                                                
-   The `photo_df` is what we want. 
+   Finally, use `regex` to specify whether you want to use "regex" when finding `start_by`.                  
